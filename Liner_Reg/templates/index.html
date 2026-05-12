@@ -1,0 +1,88 @@
+<!-- templates/index.html -->
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Linear Regression Prediction</title>
+
+    <style>
+        body{
+            font-family: Arial;
+            background:#f2f2f2;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .container{
+            background:white;
+            padding:30px;
+            border-radius:10px;
+            width:350px;
+            box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        input{
+            width:100%;
+            padding:10px;
+            margin-top:10px;
+            margin-bottom:15px;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:blue;
+            color:white;
+            border:none;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:darkblue;
+        }
+
+        .result{
+            margin-top:20px;
+            text-align:center;
+            font-size:20px;
+            color:green;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Weight Prediction</h2>
+
+    <form action="/predict" method="POST">
+
+        <label>Enter Height:</label>
+
+        <input type="number" step="any" name="height" placeholder="Enter Height" required>
+
+        <button type="submit">Predict Weight</button>
+
+    </form>
+
+    {% if prediction %}
+
+    <div class="result">
+        Predicted Weight: {{ prediction }}
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>
